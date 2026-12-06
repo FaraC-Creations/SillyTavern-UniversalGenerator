@@ -1,0 +1,442 @@
+/*
+ * UniversalGenerator styles: only what is specific to UniversalGenerator. Windows, buttons,
+ * fields, the context panel, the player and the rest come from the Extension Framework
+ * (framework.css), sized by UniversalGenerator's interface size.
+ */
+
+/* Old variable names, for custom CSS written against earlier versions (until the next major version). */
+:root {
+    --ug-accent: var(--stf-accent);
+    --ug-border: var(--stf-border);
+    --ug-surface: var(--stf-surface);
+    --ug-gap: var(--stf-gap);
+}
+
+/* Start Scenario: which entries of each chosen lorebook the opening reads. */
+.ug-lore-entries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em;
+    align-items: center;
+    margin-top: 0.4em;
+}
+
+.ug-lore-entries > .stf-hint {
+    flex-basis: 100%;
+}
+
+.stf-root .stf-btn--type {
+    flex-direction: column;
+    gap: 0.3em;
+    min-height: 4.2em;
+    font-weight: 600;
+}
+
+.stf-root .stf-btn--type i {
+    font-size: 1.35em;
+}
+
+.ug-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1em;
+    align-items: start;
+}
+
+@container (max-width: 52em) {
+    .ug-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .ug-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.ug-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stf-gap);
+    min-width: 0;
+}
+
+.ug-subtitle {
+    margin-top: 0.4em !important;
+}
+
+.ug-draft-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.ug-draft-toolbar select {
+    flex: 1 1 12em;
+    width: auto;
+    min-width: 8em;
+}
+
+.ug-inline-label {
+    font-weight: 600;
+}
+
+.ug-length {
+    margin: 0.4em 0;
+    padding: 0.4em 0.6em 0.5em;
+    border: 1px solid var(--stf-border);
+    border-radius: 6px;
+    min-width: 0;
+}
+
+.ug-size-label {
+    font-weight: 600;
+    padding: 0 0.3em;
+}
+
+.ug-length-row {
+    display: grid;
+    grid-template-columns: minmax(6.5em, auto) minmax(6em, 1fr) 5.5em auto;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.ug-length-row .ug-length-number {
+    width: 100%;
+    margin: 0;
+    min-height: 2.2em;
+}
+
+.ug-length-label {
+    font-size: 0.95em;
+}
+
+.ug-length-any {
+    white-space: nowrap;
+    margin: 0;
+}
+
+.ug-length-any[aria-pressed="true"] {
+    outline: 2px solid var(--SmartThemeQuoteColor, #e18a24);
+}
+
+.ug-length-summary {
+    margin-top: 0.3em;
+}
+
+@media (max-width: 520px) {
+    .ug-length-row {
+        grid-template-columns: 1fr 5em auto;
+    }
+
+    .ug-length-label {
+        grid-column: 1 / -1;
+    }
+}
+
+.ug-inline-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10em, 1fr));
+    gap: 0 0.8em;
+}
+
+.ug-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
+    gap: 0.5em;
+}
+
+.ug-totals {
+    font-size: 0.95em;
+}
+
+.ug-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.ug-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 0.4em !important;
+}
+
+.ug-item {
+    border: 1px solid var(--stf-border);
+    border-radius: 0.5em;
+    background: var(--stf-surface);
+    margin-bottom: 0.4em;
+}
+
+.ug-item-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.5em 0.7em;
+    min-height: max(44px, 2.6em);
+    cursor: pointer;
+}
+
+.ug-item-title {
+    font-weight: 600;
+    flex: 1 1 10em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ug-item-body {
+    padding: 0 0.7em 0.7em;
+}
+
+.ug-item-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 22em;
+    overflow-y: auto;
+    padding: 0.5em;
+    margin: 0.4em 0;
+    border-radius: 0.4em;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 5%, transparent);
+}
+
+.ug-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin-top: 0.4em;
+}
+
+.ug-empty {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.ug-avatar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7em;
+    margin: 0.4em 0;
+}
+
+.ug-avatar-preview {
+    width: 5em;
+    height: 7.5em;
+    object-fit: cover;
+    border-radius: 0.5em;
+    border: 1px solid var(--stf-border);
+}
+
+.ug-cover-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    font-size: 0.85em;
+}
+
+.ug-cover-preview[hidden],
+.ug-cover-empty[hidden] {
+    display: none;
+}
+
+.ug-avatar-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.ug-settings .stf-drawer-content > * {
+    margin-bottom: 0.4em;
+}
+
+.ug-settings-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+}
+
+.ug-settings .stf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    width: auto;
+}
+
+.ug-scale-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ug-settings #ug_scale {
+    width: 100%;
+}
+
+.ug-token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+    gap: 0.3em 1em;
+}
+
+.ug-template-area {
+    width: 100%;
+    font-family: var(--monoFontFamily, monospace);
+    font-size: 0.9em;
+}
+
+.ug-settings .stf-field--inline > input {
+    max-width: 7em;
+}
+
+@media (max-width: 600px) {
+    .ug-type-grid {
+        grid-template-columns: repeat(auto-fill, minmax(7em, 1fr));
+    }
+}
+
+/* Start Scenario button on the welcome screen */
+
+.ug-start-scenario {
+    font-weight: 600;
+}
+
+.ug-item--readonly {
+    opacity: 0.9;
+    border-style: dashed;
+}
+
+.ug-cast-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    border-radius: 0.4em;
+    padding: 0 0.2em;
+}
+
+.ug-cast-head {
+    font-size: 0.85em;
+    font-weight: 600;
+    opacity: 0.75;
+}
+
+.ug-cast-head span:last-child {
+    width: 5.5em;
+    text-align: center;
+}
+
+.ug-cast-include {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ug-cast-narrator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 5.5em;
+    min-height: 2.2em;
+    cursor: pointer;
+}
+
+.ug-cast-narrator input {
+    width: 1.2em;
+    height: 1.2em;
+    margin: 0;
+}
+
+.ug-cast-narrator--disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.ug-cast-row--narrator {
+    background: color-mix(in srgb, var(--stf-accent) 14%, transparent);
+}
+
+.ug-persona-row {
+    border-radius: 0.4em;
+    padding: 0.15em 0.3em;
+}
+
+.ug-persona-row--selected {
+    background: color-mix(in srgb, var(--stf-accent) 14%, transparent);
+}
+
+.ug-persona-thumb {
+    width: 2.6em;
+    height: 2.6em;
+}
+
+.ug-scenario-warning {
+    font-size: 0.9em;
+}
+
+.ug-portrait-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 50vh;
+    margin: 0.5em auto;
+    border-radius: 0.5em;
+    border: 1px solid var(--stf-border);
+}
+
+.ug-regen-status:empty {
+    display: none;
+}
+
+.ug-portrait-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+    gap: 0 0.8em;
+}
+
+/* The picture workbench inside the portrait window */
+
+.ug-portrait .ik-workbench {
+    margin-top: 0.6em;
+}
+
+.ug-portrait-close {
+    justify-content: flex-end;
+    margin-top: 0.6em;
+}
+
+/* Start Scenario: the name field spans the window, above both columns */
+
+.ug-scenario-name {
+    max-width: 40em;
+    margin-bottom: 0.6em;
+}
+
+/* Sections and entries edited in place */
+
+.ug-inline-edit {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0.3em 0;
+    font: inherit;
+    line-height: 1.45;
+    resize: vertical;
+    min-height: 2.2em;
+}
+
+textarea.ug-inline-edit {
+    min-height: 6em;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* Busy spinners in UniversalGenerator windows turn in steps (about 8 changes a second)
+   instead of every frame, so the blurred backdrop isn't redrawn constantly. */
+
+.stf-root .fa-spin,
+.ug-portrait .fa-spin {
+    animation-duration: 1s;
+    animation-timing-function: steps(8);
+}
