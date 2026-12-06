@@ -12,14 +12,14 @@ Everything is a draft you can edit, regenerate, revise and undo before it become
 ## Requirements
 
 - SillyTavern 1.19 or newer.
-- The **Extension Framework** extension (`SillyTavern-Framework`), version 2.x. UniversalGenerator uses it for its windows, settings, requests, context panel, read aloud and portraits. Without it, UniversalGenerator doesn't start, and its settings drawer says what to install.
+- The **[Extension Framework](https://github.com/FaraC-Creations/SillyTavern-Framework)** extension (`SillyTavern-Framework`), version 2.x. UniversalGenerator uses it for its windows, settings, requests, context panel, read aloud and portraits. Without it, UniversalGenerator doesn't start, and its settings drawer says what to install.
 - A **Chat Completion** connection works best (the current one, or a Chat Completion profile from the Connection Manager). Text Completion works too.
 - Optional: SillyTavern's **Image Generation** extension with a source set up, for portraits and lorebook covers.
 - Optional: **UI Additions**, for lorebook cover images and the TTS player bar.
 
 ## Install
 
-1. Install the **Extension Framework** first.
+1. Install the **[Extension Framework](https://github.com/FaraC-Creations/SillyTavern-Framework)** first.
 2. In SillyTavern, open **Extensions → Install extension** and paste this repository's URL. Or copy the `SillyTavern-UniversalGenerator` folder into `SillyTavern/data/<your-user>/extensions/` (just you) or `SillyTavern/public/scripts/extensions/third-party/` (all users).
 3. Reload SillyTavern and check that both extensions are enabled under **Extensions → Manage extensions**.
 
